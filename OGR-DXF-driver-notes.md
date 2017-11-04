@@ -16,15 +16,15 @@
 * DIMENSION: missing 3D and OCS support
 * HATCH: needs more testing; missing fill type support
 * LEADER:
-** need to test color support
-** missing 3D and OCS support
-** missing spline support
+    * need to test color support
+    * missing 3D and OCS support
+    * missing spline support
 * LWPOLYLINE: missing support for the "width" option
 * MLEADER:
-** missing support for multiple leader lines
-** missing support for block content
-** missing 3D and OCS support
-** missing spline support
+    * missing support for multiple leader lines
+    * missing support for block content
+    * missing 3D and OCS support
+    * missing spline support
 * MTEXT: numerous fields that could be included in the OGR style string are ignored
 * SOLID: FILLMODE system variable is ignored
 * SPLINE: needs testing
