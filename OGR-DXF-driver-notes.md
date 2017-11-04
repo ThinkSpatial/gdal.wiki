@@ -28,7 +28,7 @@
 * MTEXT: numerous fields that could be included in the OGR style string are ignored
 * SOLID: FILLMODE system variable is ignored
 * SPLINE: needs testing
-* TEXT: missing support for missing, possibly other things
+* TEXT: missing support for mirroring, possibly other things
 
 ### Missing, with the potential to implement in the future
 
