@@ -13,6 +13,7 @@
 ### Implemented with room for improvement
 
 * 3DFACE: needs testing
+* ATTDEF/ATTRIB: missing support for invisible attributes (proper support for multiline attributes is missing, but that is impossible to implement)
 * DIMENSION: missing 3D and OCS support
 * HATCH: needs more testing; missing fill type support
 * LEADER:
@@ -32,7 +33,6 @@
 
 ### Missing, with the potential to implement in the future
 
-* ATTDEF/ATTRIB (**high priority**)
 * HELIX (**easy** - can be implemented as an alias for SPLINE)
 * MESH
 * MLINE
