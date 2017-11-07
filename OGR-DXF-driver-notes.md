@@ -33,6 +33,8 @@
 
 ### Missing, with the potential to implement in the future
 
+Some of these are very hard and low-priority.
+
 * HELIX (**easy** - can be implemented as an alias for SPLINE)
 * MESH
 * MLINE
