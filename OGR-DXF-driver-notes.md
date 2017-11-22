@@ -15,21 +15,23 @@
 ### Implemented with room for improvement
 
 * 3DFACE: needs testing
-* DIMENSION: missing 3D and OCS support
-* HATCH: needs more testing; missing fill type support
+* DIMENSION: missing 3D and OCS support (affects both the anonymous block logic and the fallback renderer)
+* HATCH:
+    * missing spline support
+    * missing fill type support
 * INSERT: missing support for block base points
 * LEADER:
     * need to test color support
     * missing 3D and OCS support
     * missing spline support
+    * missing DIMBREAK support
 * LWPOLYLINE: missing support for the "width" option
 * MLEADER:
-    * missing support for multiple leader lines
-    * missing support for block content
     * missing 3D and OCS support
     * missing spline support
+    * missing DIMBREAK support
 * SOLID: FILLMODE system variable is ignored
-* SPLINE: needs testing
+* SPLINE: missing support for fit points and start/end tangents (these features are both needed before LEADER/MLEADER splines can be implemented)
 
 ### Missing, with the potential to implement in the future
 
