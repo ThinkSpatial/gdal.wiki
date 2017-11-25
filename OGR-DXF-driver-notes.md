@@ -6,6 +6,7 @@
 * ATTDEF/ATTRIB
 * CIRCLE
 * ELLIPSE
+* INSERT
 * LINE
 * MTEXT (as good as it can be without any knowledge of text metrics)
 * POINT, although the [PDMODE feature](https://knowledge.autodesk.com/support/autocad/learn-explore/caas/CloudHelp/cloudhelp/2016/ENU/AutoCAD-Core/files/GUID-82F9BB52-D026-4D6A-ABA6-BF29641F459B-htm.html), where all points in the drawing are displayed using the same preset symbol (out of a choice of 20), is not implemented
@@ -19,7 +20,6 @@
 * HATCH:
     * missing spline support
     * missing fill type support
-* INSERT: missing support for block base points
 * LEADER:
     * need to test color support
     * missing 3D and OCS support
