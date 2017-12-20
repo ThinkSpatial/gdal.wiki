@@ -2,6 +2,7 @@
 
 ### Implemented well
 
+* 3DFACE (there seems to be some ambivalence as to whether these should be represented as filled polygons, as we currently do, or unfilled linestrings)
 * ARC
 * ATTDEF/ATTRIB
 * CIRCLE
@@ -20,12 +21,9 @@
 
 ### Implemented with room for improvement
 
-* 3DFACE: needs testing
 * DIMENSION: missing 3D and OCS support (affects both the anonymous block logic and the fallback renderer)
 * HATCH: missing fill type support
-* LEADER:
-    * missing 3D and OCS support
-    * missing DIMBREAK support
+* LEADER: missing 3D and OCS support
 * LWPOLYLINE: missing support for the "width" option
 * MLEADER:
     * missing 3D and OCS support
