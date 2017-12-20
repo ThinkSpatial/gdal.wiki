@@ -10,14 +10,13 @@
 * HELIX (read as SPLINE)
 * INSERT
 * LINE
-* MLINE (rudimentary, but as good as it can be without reading the OBJECTS section at the end of the DXF file)
+* MLINE (rudimentary, but as good as it can be without extracting the MLINESTYLE from the OBJECTS section at the end of the DXF file)
 * MTEXT (as good as it can be without any knowledge of text metrics)
-* POINT, although the [PDMODE feature](https://knowledge.autodesk.com/support/autocad/learn-explore/caas/CloudHelp/cloudhelp/2016/ENU/AutoCAD-Core/files/GUID-82F9BB52-D026-4D6A-ABA6-BF29641F459B-htm.html), where all points in the drawing are displayed using the same preset symbol (out of a choice of 20), is not implemented
-* POLYLINE (not really familiar with this)
-* SOLID (I think it is best to ignore the FILLMODE system variable, assuming its purpose is to ease drafting rather than affect the appearance of the drawing)
+* POINT (the [PDMODE feature](https://knowledge.autodesk.com/support/autocad/learn-explore/caas/CloudHelp/cloudhelp/2016/ENU/AutoCAD-Core/files/GUID-82F9BB52-D026-4D6A-ABA6-BF29641F459B-htm.html) is not implemented, but I assume the purpose of this feature is to ease drafting rather than affect the appearance of the drawing)
+* SOLID (I think it is best to ignore the FILLMODE system variable, assuming its purpose is to ease drafting)
 * SPLINE
 * TRACE (see SOLID)
-* TEXT, although some DXF styling parameters, like upside-down text, are omitted because they cannot be stored in the [OGR style string](http://www.gdal.org/ogr_feature_style.html)
+* TEXT (although some DXF styling parameters, like upside-down text, are omitted because they cannot be stored in the [OGR style string](http://www.gdal.org/ogr_feature_style.html))
 
 ### Implemented with room for improvement
 
@@ -28,19 +27,28 @@
 * MLEADER:
     * missing 3D and OCS support
     * missing DIMBREAK support
+* POLYLINE: needs a thorough review
 
 ### Missing, with the potential to implement in the future
 
 Some of these are very hard and low-priority.
 
-* MESH
-* MPOLYGON
-* Polyface meshes in POLYLINE
-* SURFACE
-* TABLE
-* TOLERANCE
-* WIPEOUT
+* MESH (little-used)
+* MPOLYGON (little-used; ostensibly similar to HATCH but actually annoyingly different)
+* Polyface meshes in POLYLINE (polygonal and polyface meshes are considered [legacy](https://knowledge.autodesk.com/support/autocad/learn-explore/caas/CloudHelp/cloudhelp/2016/ENU/AutoCAD-Core/files/GUID-768D260C-DDC7-4BD7-8D1F-92E9E4A4E9EA-htm.html) in favor of MESH)
+* SURFACE (little-used in a geospatial context, and extremely complex)
+* TABLE (this is actually very easy - since it subclasses AcDbBlockReference it can be mapped to TranslateINSERT)
+* TOLERANCE (little-used)
+* WIPEOUT (would require restructure of how the DXF reader works)
 
 ### No prospect of implementing
 
 * RAY, XLINE ("infinite" geometry, so problematic to implement in OGR)
+
+## Other improvements
+
+I'll try to deal with these for GDAL 2.3:
+
+* `RawCodeValues`, suggested by Nikolai Lebedev at [PR #225](https://github.com/OSGeo/gdal/pull/225)
+* Fix PaperSpace ([Trac #7121](https://trac.osgeo.org/gdal/ticket/7121))
+* Give the writer some love
