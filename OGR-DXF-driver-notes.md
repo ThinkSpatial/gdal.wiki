@@ -13,6 +13,7 @@
 * MLINE (rudimentary, but as good as it can be without extracting the MLINESTYLE from the OBJECTS section at the end of the DXF file)
 * MTEXT (as good as it can be without any knowledge of text metrics)
 * POINT (the [PDMODE feature](https://knowledge.autodesk.com/support/autocad/learn-explore/caas/CloudHelp/cloudhelp/2016/ENU/AutoCAD-Core/files/GUID-82F9BB52-D026-4D6A-ABA6-BF29641F459B-htm.html) is not implemented, but I assume the purpose of this feature is to ease drafting rather than affect the appearance of the drawing)
+* POLYLINE (except polyface meshes)
 * SOLID (I think it is best to ignore the FILLMODE system variable, assuming its purpose is to ease drafting)
 * SPLINE
 * TRACE (see SOLID)
@@ -23,11 +24,8 @@
 * DIMENSION: missing 3D and OCS support (affects both the anonymous block logic and the fallback renderer)
 * HATCH: missing fill type support
 * LEADER: missing 3D and OCS support
-* LWPOLYLINE: missing support for the "width" option
-* MLEADER:
-    * missing 3D and OCS support
-    * missing DIMBREAK support
-* POLYLINE: needs a thorough review
+* LWPOLYLINE: missing support for the "width" option (does POLYLINE have this too?)
+* MLEADER: missing 3D and OCS support
 
 ### Missing, with the potential to implement in the future
 
@@ -49,6 +47,6 @@ Some of these are very hard and low-priority.
 
 I'll try to deal with these for GDAL 2.3:
 
-* `RawCodeValues`, suggested by Nikolai Lebedev at [PR #225](https://github.com/OSGeo/gdal/pull/225)
-* Fix PaperSpace ([Trac #7121](https://trac.osgeo.org/gdal/ticket/7121))
-* Give the writer some love
+[x] `RawCodeValues`, suggested by Nikolai Lebedev at [PR #225](https://github.com/OSGeo/gdal/pull/225)
+[ ] Fix PaperSpace ([Trac #7121](https://trac.osgeo.org/gdal/ticket/7121))
+[ ] Give the writer some love. My goal here is to try to ensure graphically accurate round-tripping of all DXF files in the test data directory, to the best extent possible
